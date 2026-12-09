@@ -1,0 +1,15 @@
+{
+  "version": "1.9.6",
+  "date": "2026-12-09T10:30:12Z",
+  "notes": "STAY HOME 1.9.6",
+  "android": {
+    "version": "1.9.6",
+    "url": "https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-Mobile-arm64-v8a.apk",
+    "size": 28310875
+  },
+  "tv": {
+    "version": "1.9.6",
+    "url": "https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-TV-arm64-v8a.apk",
+    "size": 28310693
+  }
+}
