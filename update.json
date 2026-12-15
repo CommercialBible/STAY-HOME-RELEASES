@@ -1,15 +1,15 @@
 {
   "version": "2.0.7",
-  "date": "2026-12-15T12:19:43Z",
-  "notes": "STAY HOME 2.0.7",
+  "date": "2026-12-15T16:00:09Z",
+  "notes": "STAY HOME 2.0.7 \u2014 in-app auto-update (tap update, no browser), Live TV next/previous in the player, versioned file names",
   "android": {
     "version": "2.0.7",
     "url": "https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-Mobile-arm64-v8a.apk",
-    "size": 29077204
+    "size": 29089509
   },
   "tv": {
     "version": "2.0.7",
     "url": "https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-TV-arm64-v8a.apk",
-    "size": 29077233
+    "size": 29089521
   }
 }
