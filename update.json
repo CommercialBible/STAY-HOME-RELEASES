@@ -1,15 +1,15 @@
 {
-  "version": "2.0.7",
-  "date": "2026-12-15T16:33:57Z",
-  "notes": "STAY HOME 2.0.7 \u2014 in-app auto-update (tap update, installs without leaving the app), next/previous channel buttons in the player, versioned download file names",
+  "version": "2.0.8",
+  "date": "2026-12-16T06:53:41Z",
+  "notes": "2.0.8 — CloudStream: plugins now find their website",
   "android": {
-    "version": "2.0.7",
-    "url": "https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-Mobile-arm64-v8a.v2.0.7.apk",
-    "size": 29089509
+    "version": "2.0.8",
+    "url": "https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-Mobile-arm64-v8a.apk",
+    "size": 29095163
   },
   "tv": {
-    "version": "2.0.7",
-    "url": "https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-TV-arm64-v8a.v2.0.7.apk",
-    "size": 29089521
+    "version": "2.0.8",
+    "url": "https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-TV-arm64-v8a.apk",
+    "size": 29095140
   }
 }
