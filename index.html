@@ -824,7 +824,7 @@
   });
   moreBtn.addEventListener('click',function(){ shown+=PAGE; render(); });
 
-  fetch('/live/channels.json',{cache:'no-store'})
+  fetch('./live/channels.json',{cache:'no-store'})
     .then(function(r){ return r.ok?r.json():null; })
     .then(function(list){
       if(!Array.isArray(list)||!list.length) throw new Error('empty');
@@ -841,7 +841,7 @@
     });
 
   /* ── APK links come from Firestore so the admin never needs a redeploy ── */
-  var PROJECT='stay-home-b3732', KEY='AIzaSyBb7vFIR1in7LneHQNCDwRZJ_DdBVxT4QY', HERE='/apk/';
+  var PROJECT='stay-home-b3732', KEY='AIzaSyBb7vFIR1in7LneHQNCDwRZJ_DdBVxT4QY', HERE='./apk/';
   // Admin builds are deliberately absent: they are only offered from inside the admin login panel.
   //
   // ## Why these file names carry no version
@@ -1043,7 +1043,7 @@
     else if(drawer.classList.contains('open')) setDrawer(false);
   });
 
-  var ADMIN_APP='/app/#/admin', sdk=null;
+  var ADMIN_APP='./app/#/admin', sdk=null;
   function loadSdk(){
     if(sdk) return sdk;
     sdk=Promise.all([
