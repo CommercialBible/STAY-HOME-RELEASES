@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>STAY HOME</title>
+  <!--
+    The STAY HOME mark, rebuilt to match the supplied artwork:
+      * neon-green house (roof + chimney + rounded body) with a knocked-out play triangle
+      * amber 2×2 window grid in the roof
+      * gold swoosh sweeping around the right side
+      * black plate so the launcher icon reads on any wallpaper
+
+    This file is the single source for every bitmap in the project:
+    `scripts/make-brand-assets.py` rasterises it into the Android splash screens, the launcher
+    icons, the TV banner and the store artwork. Editing pixels directly is how the old logo
+    survived a rebrand; editing this file means every size follows.
+
+    `make_alpha_mark()` strips the plate below (the element carrying `url(#bg)`) so the splash can
+    put the same house on its own dark background without a lighter box behind it.
+  -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101613"/>
+      <stop offset="1" stop-color="#04070A"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#46E87F"/>
+      <stop offset="1" stop-color="#0E9B42"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#3BDC74"/>
+      <stop offset="1" stop-color="#0B7F38"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFE79B"/>
+      <stop offset="0.45" stop-color="#F2B93B"/>
+      <stop offset="1" stop-color="#C98A12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00D98A" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#00D98A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- full-bleed plate: stripped for the splash so the house sits on the app's own background --><rect width="512" height="512" fill="url(#bg)"/>
+
+  <circle class="jl-glow" cx="256" cy="300" r="205" fill="url(#glow)"/>
+
+  <!-- chimney, drawn first so the roof overlaps its base -->
+  <rect x="374" y="112" width="46" height="120" rx="8" fill="url(#wall)"/>
+
+  <!-- roof -->
+  <path class="jl-roof"
+        d="M256 78 L474 262 L432 262 L432 282 L80 282 L80 262 L38 262 Z"
+        fill="url(#roof)"/>
+
+  <!-- body -->
+  <rect x="148" y="282" width="216" height="150" rx="28" fill="url(#wall)"/>
+
+  <!-- knocked-out play triangle -->
+  <path class="jl-play" d="M232 318 L232 396 L302 357 Z" fill="#04120A"/>
+
+  <!-- amber window grid in the roof (pulses like the old live dot) -->
+  <g class="jl-dot" fill="#FFB627">
+    <rect x="196" y="188" width="16" height="16" rx="3"/>
+    <rect x="218" y="188" width="16" height="16" rx="3"/>
+    <rect x="196" y="210" width="16" height="16" rx="3"/>
+    <rect x="218" y="210" width="16" height="16" rx="3"/>
+  </g>
+
+  <!-- ground line -->
+  <rect x="118" y="440" width="276" height="26" rx="13" fill="#0A2E20"/>
+
+  <!-- gold swoosh sweeping around the right side -->
+  <path d="M104 372 C 150 466 306 474 388 404 C 452 350 470 262 456 196"
+        fill="none" stroke="url(#gold)" stroke-width="17"
+        stroke-linecap="round" opacity="0.95"/>
+</svg>

@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>STAY HOME — মুভি, সিরিজ আর লাইভ টিভি এক অ্যাপে | Android ও Android TV</title>
+<meta name="description" content="STAY HOME অফিসিয়াল অ্যাপ। মুভি, ওয়েব সিরিজ, কার্টুন আর লাইভ টিভি — Android মোবাইল ও Android TV-তে। অ্যাপ নিজেই কনটেন্ট সোর্স খুঁজে ক্যাটাগরি অনুযায়ী সাজিয়ে দেখায়।" />
+<meta name="keywords" content="STAY HOME, Android TV app, live TV Bangladesh, BDIX app, bangla movie app" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="STAY HOME" />
+<meta name="theme-color" content="#07070a" />
+<link rel="canonical" href="https://bdix-stay-home.web.app/" />
+
+<!-- Open Graph / social. Kept static so it renders for crawlers and chat previews without JS. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="STAY HOME" />
+<meta property="og:title" content="STAY HOME — আপনার বিনোদনের সম্পূর্ণ জগৎ, এক প্ল্যাটফর্মে" />
+<meta property="og:description" content="মুভি, সিরিজ, কার্টুন ও লাইভ টিভি এক অ্যাপে। Android মোবাইল ও Android TV-এর জন্য।" />
+<meta property="og:image" content="https://bdix-stay-home.web.app/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="STAY HOME — আপনার বিনোদনের সম্পূর্ণ জগৎ, এখন এক প্ল্যাটফর্মে" />
+<meta property="og:url" content="https://bdix-stay-home.web.app/" />
+<meta property="og:locale" content="bn_BD" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="STAY HOME — আপনার বিনোদনের সম্পূর্ণ জগৎ, এক প্ল্যাটফর্মে" />
+<meta name="twitter:description" content="মুভি, সিরিজ, কার্টুন ও লাইভ টিভি এক অ্যাপে। Android মোবাইল ও Android TV-এর জন্য।" />
+<meta name="twitter:image" content="https://bdix-stay-home.web.app/og.png" />
+
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+<!-- Structured data. Describes the app, not a catalogue: this is a landing page. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "STAY HOME",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Android, Android TV",
+  "description": "মুভি, ওয়েব সিরিজ, টিভি শো, অ্যানিমেশন, কার্টুন এবং লাইভ টিভি — Android মোবাইল ও Android TV-তে।",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BDT" }
+}
+</script>
+
+<style>
+  :root{
+    --bg:#07070a; --char:#0b0b0f; --card:#111117; --card2:#15151d;
+    --line:#ffffff14; --line2:#ffffff26;
+    /* Gold is the accent: it reads as premium on charcoal without the aggression of red. */
+    --gold:#e8b64c; --gold2:#c8942c; --gold-soft:#f0cd85;
+    --red:#e11d48; --green:#22c55e;
+    --muted:#ffffffb0; --dim:#ffffff66; --dimmer:#ffffff3d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:#fff;font-family:'Hind Siliguri','Inter',system-ui,sans-serif;line-height:1.68;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  h1,h2,h3,.brand b,.stat b{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;letter-spacing:-.015em;line-height:1.22}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  ::selection{background:var(--gold);color:#000}
+
+  /* Ambient background: two soft washes, no image payload. */
+  .aura{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+  .aura i{position:absolute;border-radius:50%;filter:blur(100px);animation:drift 26s ease-in-out infinite alternate}
+  .aura i:nth-child(1){width:44vmax;height:44vmax;left:-14vmax;top:-16vmax;background:#8a6516;opacity:.42}
+  .aura i:nth-child(2){width:38vmax;height:38vmax;right:-16vmax;top:8vmax;background:#7f1d1d;opacity:.3;animation-delay:-9s}
+  .aura i:nth-child(3){width:40vmax;height:40vmax;left:34%;bottom:-26vmax;background:#1e3a8a;opacity:.22;animation-delay:-16s}
+  @keyframes drift{to{transform:translate3d(4vmax,-3vmax,0) scale(1.12)}}
+
+  /* ── header ── */
+  header.top{position:sticky;top:0;z-index:60;transition:background .25s,border-color .25s,backdrop-filter .25s;border-bottom:1px solid transparent}
+  header.top.scrolled{background:#07070ae8;backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+  header.top .wrap{display:flex;align-items:center;gap:14px;height:66px}
+  .brand{display:flex;align-items:center;gap:9px;flex:none}
+  .brand img{width:32px;height:32px}
+  .brand b{font-size:17px;font-weight:800;letter-spacing:.04em}
+  .brand small{display:block;font-size:9.5px;letter-spacing:.22em;color:var(--gold);margin-top:-3px;font-weight:700}
+  .nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .nav a{padding:8px 11px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:color .2s,background .2s}
+  .nav a:hover{color:#fff;background:#ffffff0f}
+  .hdr-cta{display:flex;align-items:center;gap:8px;flex:none}
+  .gh{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#ffffff08;color:var(--muted);
+      padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+  .gh:hover{border-color:var(--gold);color:var(--gold)}
+  .gh .i{font-size:13px}
+  @media(max-width:900px){.nav{display:none}}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:14.5px;
+       font-family:inherit;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--gold-soft),var(--gold) 45%,var(--gold2));color:#151008;
+               box-shadow:0 10px 30px -10px #e8b64c99}
+  .btn.primary:hover{box-shadow:0 14px 36px -10px #e8b64cb3}
+  .btn.outline{border-color:var(--line2);background:#ffffff08;color:#fff}
+  .btn.outline:hover{border-color:var(--gold);background:#e8b64c14}
+  .btn.sm{padding:10px 18px;font-size:13px;border-radius:10px}
+  .btn small{display:block;font-size:10.5px;font-weight:500;opacity:.72;margin-top:-2px}
+
+  /* Mobile drawer */
+  .burger{display:none;margin-left:auto;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);
+          background:#ffffff08;cursor:pointer;place-items:center;color:#fff}
+  .burger span{display:block;width:17px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:.2s}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:17px;height:2px;background:currentColor;border-radius:2px;transition:.2s}
+  .burger span::before{top:-6px}.burger span::after{top:6px}
+  .burger[aria-expanded="true"] span{background:transparent}
+  .burger[aria-expanded="true"] span::before{transform:rotate(45deg);top:0}
+  .burger[aria-expanded="true"] span::after{transform:rotate(-45deg);top:0}
+  .drawer{position:fixed;inset:66px 0 auto;z-index:59;background:#0b0b0fee;backdrop-filter:blur(16px);
+          border-bottom:1px solid var(--line);display:none;padding:10px 22px 18px;animation:slideD .22s ease}
+  .drawer.open{display:block}
+  .drawer a{display:block;padding:12px 4px;font-size:15px;color:var(--muted);border-bottom:1px solid #ffffff0d}
+  .drawer a:last-of-type{border:0}
+  @keyframes slideD{from{opacity:0;transform:translateY(-8px)}}
+  @media(max-width:900px){.burger{display:grid}.hdr-cta .btn{display:none}}
+
+  /* ── hero ── */
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:44px;align-items:center;padding:64px 0 36px}
+  @media(max-width:940px){.hero{grid-template-columns:1fr;padding-top:42px;gap:30px}}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:100px;font-size:12px;
+        border:1px solid #e8b64c4d;background:#e8b64c14;color:var(--gold-soft);font-weight:600}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 #e8b64c;animation:beat 2s infinite}
+  @keyframes beat{0%{box-shadow:0 0 0 0 #e8b64c99}70%{box-shadow:0 0 0 7px #e8b64c00}100%{box-shadow:0 0 0 0 #e8b64c00}}
+  h1.hero-h{font-size:clamp(29px,4.4vw,50px);font-weight:800;margin:16px 0 14px;letter-spacing:-.025em}
+  .grad{background:linear-gradient(100deg,var(--gold-soft),var(--gold) 40%,#fff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:15.5px;color:var(--muted);max-width:36rem}
+  .hero .btns{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+  .hero .note{display:flex;align-items:center;gap:7px;margin-top:14px;font-size:12.5px;color:var(--dim)}
+  .trust{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;font-size:12.5px;color:var(--dim)}
+  .trust span{display:inline-flex;align-items:center;gap:6px}
+  .trust .i{color:var(--gold);font-size:14px}
+
+  /* Hero visual: abstract UI, never artwork. */
+  .stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:330px}
+  @media(max-width:940px){.stage{min-height:280px;order:-1}}
+  .tvset{width:100%;max-width:470px;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line2);
+         background:linear-gradient(160deg,#16161e,#0c0c11);box-shadow:0 40px 90px -40px #000,inset 0 1px 0 #ffffff12;overflow:hidden;position:relative}
+  .tvset .topbar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid #ffffff0d}
+  .tvset .logo-dot{width:15px;height:15px;border-radius:5px;background:linear-gradient(135deg,var(--gold),#7a5a12)}
+  .sk{background:#ffffff1c;border-radius:5px;height:6px}
+  .tvset .row{display:flex;gap:9px;padding:12px 14px}
+  .tvset .tile{flex:none;width:74px;height:48px;border-radius:7px;background:linear-gradient(135deg,#1d1d27,#14141b);border:1px solid #ffffff0d}
+  .tvset .tile:nth-child(2){background:linear-gradient(135deg,#22222e,#16161d)}
+  .tvset .tile:nth-child(3){background:linear-gradient(135deg,#1a1a24,#121218)}
+  .tvset .big{flex:1;height:104px;margin:0 14px;border-radius:10px;border:1px solid #ffffff0f;
+              background:linear-gradient(120deg,#1b1b25,#101016 60%,#1a1408);position:relative;overflow:hidden}
+  .tvset .big::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#e8b64c26 50%,transparent 60%);
+                     animation:sheen 9s linear infinite}
+  @keyframes sheen{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+  .phoneset{position:absolute;right:2%;bottom:-8px;width:112px;aspect-ratio:9/18.5;border-radius:16px;border:1px solid var(--line2);
+            background:linear-gradient(170deg,#16161e,#0a0a0e);box-shadow:0 24px 50px -20px #000;overflow:hidden;padding:8px}
+  @media(max-width:520px){.phoneset{width:88px}}
+  .phoneset .notch{width:34px;height:4px;border-radius:3px;background:#ffffff24;margin:0 auto 8px}
+  .phoneset .tile{height:34px;border-radius:6px;margin-bottom:6px;background:linear-gradient(135deg,#1d1d27,#131318);border:1px solid #ffffff0d}
+  .badge-float{position:absolute;left:0;bottom:18px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:100px;
+               background:#0b0b0fe6;border:1px solid #e8b64c40;font-size:11.5px;font-weight:600;color:var(--gold-soft);backdrop-filter:blur(6px)}
+  .badge-float .i{font-size:13px}
+
+  /* ── stat strip ── */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+         border-radius:14px;overflow:hidden;margin:26px 0 0}
+  .stat{background:var(--char);padding:18px 14px;text-align:center}
+  .stat b{display:block;font-size:22px;color:var(--gold)}
+  .stat span{font-size:12px;color:var(--dim)}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  section.s{padding:62px 0;border-top:1px solid #ffffff0a}
+  /* Anchors must clear the sticky header, or a nav click hides the heading it was aiming at. */
+  main section[id],#main{scroll-margin-top:78px}
+  .eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+  h2.sh{font-size:clamp(22px,3vw,32px);font-weight:800}
+  p.sub{color:var(--muted);margin-top:10px;max-width:44rem;font-size:14.5px}
+
+  /* ── features ── */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:32px}
+  @media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid3{grid-template-columns:1fr}}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;transition:border-color .22s,transform .22s,background .22s}
+  .fcard:hover{border-color:#e8b64c4d;transform:translateY(-3px);background:var(--card2)}
+  .fico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:13px;font-size:19px;
+        background:#e8b64c1a;color:var(--gold);border:1px solid #e8b64c33}
+  .fcard h3{font-size:15.5px;font-weight:700;margin-bottom:5px}
+  .fcard p{font-size:13px;color:var(--dim);line-height:1.62}
+
+  /* ── how it works ── */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px;counter-reset:st}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px 18px}
+  .step .n{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;margin-bottom:12px;
+           background:linear-gradient(135deg,var(--gold-soft),var(--gold2));color:#130f06;font-weight:800;font-size:14px;font-family:'Inter',sans-serif}
+  .step h3{font-size:14.5px;margin-bottom:5px}
+  .step p{font-size:12.5px;color:var(--dim);line-height:1.6}
+  .step::after{content:"";position:absolute;right:-8px;top:34px;width:16px;height:1px;background:#e8b64c40}
+  .step:last-child::after{display:none}
+  @media(max-width:900px){.step::after{display:none}}
+
+  /* ── compatibility ── */
+  .compat{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  @media(max-width:760px){.compat{grid-template-columns:1fr}}
+  .ccard{background:linear-gradient(165deg,#141019,#0d0d12);border:1px solid var(--line);border-radius:17px;padding:24px;overflow:hidden;position:relative}
+  .ccard:hover{border-color:#e8b64c40}
+  .ccard .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#e8b64c1a;color:var(--gold);font-size:21px;margin-bottom:14px;border:1px solid #e8b64c33}
+  .ccard h3{font-size:18px;margin-bottom:4px}
+  .ccard .tag{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .ccard ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .ccard li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
+  .ccard li .i{color:var(--gold);font-size:14px;margin-top:3px}
+
+  /* ── why ── */
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:11px 26px;margin-top:28px}
+  @media(max-width:700px){.why{grid-template-columns:1fr}}
+  .why div{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff0a;font-size:13.8px;color:var(--muted)}
+  .why .i{color:var(--gold);font-size:16px;margin-top:3px}
+
+  /* ── live tv ── */
+  .live-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+  .live-kpi{display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:100px;background:#22c55e14;border:1px solid #22c55e40;
+            font-size:12px;font-weight:700;color:#6ee7a0;white-space:nowrap}
+  .live-kpi .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:beat 2s infinite}
+  .tabs{display:flex;gap:7px;overflow-x:auto;margin:24px 0 18px;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{height:4px}
+  .tabs::-webkit-scrollbar-thumb{background:#ffffff26;border-radius:4px}
+  .tab{flex:none;padding:8px 15px;border-radius:100px;border:1px solid var(--line2);background:#ffffff08;color:var(--muted);
+       font-size:12.8px;font-weight:600;cursor:pointer;font-family:inherit;transition:.18s;white-space:nowrap}
+  .tab:hover{color:#fff;border-color:#e8b64c66}
+  .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--gold-soft),var(--gold2));color:#130f06;border-color:transparent;font-weight:800}
+  .tab b{font-weight:700;opacity:.72;margin-left:4px;font-size:11px}
+  .chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
+  .ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;
+      transition:border-color .18s,background .18s,transform .18s;min-width:0}
+  .ch:hover{border-color:#e8b64c4d;background:var(--card2);transform:translateY(-2px)}
+  /* The logo and the initials sit in the same box: the initials are a permanent underlay, so a logo
+     that fails to load leaves a readable tile instead of an empty square. */
+  .ch .lg{width:44px;height:44px;flex:none;border-radius:9px;background:#ffffff0a;border:1px solid #ffffff12;
+          overflow:hidden;position:relative}
+  .ch .lg img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:4px}
+  .ch .lg span{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:800;
+               color:var(--gold);font-family:'Baloo Da 2',sans-serif;letter-spacing:.02em}
+  .ch .meta{min-width:0;flex:1}
+  .ch .nm{font-size:12.8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ch .cc{font-size:10.5px;color:var(--dim);display:flex;align-items:center;gap:5px;margin-top:1px;white-space:nowrap;overflow:hidden}
+  .ch .cc em{font-style:normal;color:var(--gold);opacity:.85;font-size:10px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+  .live-more{display:flex;justify-content:center;margin-top:22px}
+  .live-more[hidden]{display:none}
+  .live-empty{padding:34px;text-align:center;color:var(--dim);font-size:13px;border:1px dashed var(--line2);border-radius:12px}
+  .live-note{margin-top:18px;font-size:11.5px;color:var(--dimmer);text-align:center}
+
+  /* ── faq ── */
+  .faq{margin-top:26px;display:grid;gap:9px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}
+  .faq details[open]{border-color:#e8b64c40}
+  .faq summary{list-style:none;cursor:pointer;padding:15px 17px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:11px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";margin-left:auto;font-size:19px;color:var(--gold);font-weight:400;transition:transform .2s;line-height:1}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .ans{padding:0 17px 16px;font-size:13.2px;color:var(--muted);line-height:1.7}
+
+  /* ── final cta ── */
+  .cta{position:relative;margin:56px 0;padding:44px 26px;text-align:center;border-radius:20px;overflow:hidden;
+       background:radial-gradient(120% 140% at 50% -20%,#2a2210 0%,#12100a 45%,#0b0b0f 100%);border:1px solid #e8b64c33}
+  .cta h2{font-size:clamp(21px,3vw,31px);font-weight:800;max-width:36rem;margin:0 auto}
+  .cta p{color:var(--muted);margin:12px auto 0;max-width:34rem;font-size:14px}
+  .cta .btns{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:24px}
+
+  /* ── footer ── */
+  footer.ft{border-top:1px solid var(--line);padding:44px 0 26px;background:#050508}
+  .ftgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+  @media(max-width:820px){.ftgrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.ftgrid{grid-template-columns:1fr}}
+  .ftgrid h4{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .ftgrid a{display:block;font-size:13px;color:var(--dim);padding:4.5px 0;transition:color .18s}
+  .ftgrid a:hover{color:#fff}
+  .ftabout{font-size:12.8px;color:var(--dim);margin-top:11px;max-width:24rem;line-height:1.66}
+  .ftbottom{margin-top:32px;padding-top:18px;border-top:1px solid #ffffff0d;display:flex;flex-wrap:wrap;gap:10px;
+            justify-content:space-between;font-size:11.8px;color:var(--dimmer)}
+
+  /* ── admin sheet (no instructions rendered anywhere) ── */
+  .modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:#000000b8;
+         backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.2s}
+  .modal.open{opacity:1;visibility:visible}
+  .sheet{width:100%;max-width:352px;background:#101016;border:1px solid var(--line2);border-radius:17px;padding:24px;
+         box-shadow:0 30px 80px -20px #000;transform:translateY(10px) scale(.98);transition:.24s;position:relative}
+  .modal.open .sheet{transform:none}
+  .sheet .x{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:8px;border:0;background:#ffffff0d;
+            color:var(--muted);font-size:17px;cursor:pointer;line-height:1}
+  .sheet .x:hover{background:#ffffff1a;color:#fff}
+  .sheet .brand{justify-content:center;margin-bottom:16px}
+  .sheet h3{font-size:17px;text-align:center}
+  .sheet .sub2{font-size:11.5px;color:var(--dimmer);text-align:center;margin-bottom:18px}
+  .fld{margin-bottom:12px}
+  .fld label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  .fld input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);background:#07070a;color:#fff;
+             font-size:14px;font-family:inherit;outline:none;transition:border-color .18s}
+  .fld input:focus{border-color:var(--gold)}
+  .ferr{font-size:12px;color:#fda4af;min-height:16px;margin:2px 0 8px}
+  .sheet button[type=submit]{width:100%;justify-content:center}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .aura i,.tvset .big::after,.pill .dot,.live-kpi .dot{animation:none}
+    html{scroll-behavior:auto}
+  }
+  .srdef{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M5 12.5a7 7 0 0 1 14 0M8.5 12.5a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="13" r="1.3"/><path d="M2 12.5a10 10 0 0 1 20 0"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 4v16M17 4v16M2.5 9h4.5M2.5 15h4.5M17 9h4.5M17 15h4.5"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2.5l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M8.2 12.2l2.6 2.6 5-5.2"/></symbol>
+  <symbol id="i-cast" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a8 8 0 0 1 8 8M2 16a4 4 0 0 1 4 4M2.5 20h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.4 2 2 3.6 4 4l1.2-1.2 1.8.9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.2 9-6.2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12z"/><path d="M14 2.5v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M3 12h18M12 2.8c2.6 2.6 3.9 5.8 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.8-3.9-9.2S9.4 5.4 12 2.8z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5.5v2A3.5 3.5 0 0 0 9 10.5M16 5h2.5v2A3.5 3.5 0 0 1 15 10.5M12 13v4M8.5 21h7l-1-4h-5z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4.5" width="14" height="15" rx="2"/><path d="M17 8h2.5a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-3 0V4.5"/><path d="M6.5 8.5h7M6.5 12h7M6.5 15.5h4"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 5.5l4.5 1.5h9L21 5.5v6a7 7 0 0 1-9 6.5A7 7 0 0 1 3 11.5z"/><path d="M7.5 10h.01M16.5 10h.01M9 14a4 4 0 0 0 6 0"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h11l-1.6 3.6L16 12H5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<a class="srdef" href="#main">মূল কনটেন্টে যান</a>
+
+<!-- ── sticky header ── -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="STAY HOME — হোম">
+      <img src="./icon.svg" alt="STAY HOME লোগো" width="32" height="32" />
+      <div><b>STAY HOME</b><small>ENTERTAINMENT</small></div>
+    </a>
+
+    <nav class="nav" aria-label="প্রধান মেনু">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#compat">Compatibility</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download App</a>
+    </nav>
+
+    <div class="hdr-cta">
+      <button class="gh" id="openAdmin" type="button" aria-haspopup="dialog" aria-controls="amodal">
+        <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>Admin</span>
+      </button>
+      <a class="btn primary sm" href="#download">
+        <svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Download
+      </a>
+    </div>
+
+    <button class="burger" id="burger" type="button" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="drawer">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <a href="#home">Home</a>
+  <a href="#features">Features</a>
+  <a href="#how">How It Works</a>
+  <a href="#compat">Compatibility</a>
+  <a href="#live">Live TV</a>
+  <a href="#faq">FAQ</a>
+  <a href="#download">Download App</a>
+  <a href="#" id="drawerAdmin">Admin Sign in</a>
+</div>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- ── hero ── -->
+    <section class="hero" id="home">
+      <div>
+        <span class="pill"><i class="dot" aria-hidden="true"></i>Android Mobile ও Android TV</span>
+        <h1 class="hero-h">আপনার বিনোদনের <span class="grad">সম্পূর্ণ জগৎ</span>,<br />এখন এক প্ল্যাটফর্মে!</h1>
+        <p class="lead">মুভি, ওয়েব সিরিজ, টিভি শো, অ্যানিমেশন, কার্টুন এবং লাইভ টিভি—আপনার পছন্দের সব বিনোদন উপভোগ করুন একটি স্মার্ট অ্যাপের মাধ্যমে।</p>
+        <p class="lead" style="margin-top:10px;font-size:13.5px;color:var(--dim)">অ্যাপটি বিভিন্ন উপলব্ধ কনটেন্ট সোর্স এবং সার্ভার স্বয়ংক্রিয়ভাবে খুঁজে বের করে সুন্দরভাবে ক্যাটাগরি অনুযায়ী সাজিয়ে প্রদর্শন করে।</p>
+
+        <div class="btns">
+          <a class="btn primary" href="#download">
+            <svg class="i" aria-hidden="true"><use href="#i-down"/></svg>
+            <span>Download App<small>Android Mobile · Android TV</small></span>
+          </a>
+          <a class="btn outline" href="#features">
+            <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Explore Features
+          </a>
+        </div>
+
+        <p class="note"><svg class="i" style="color:var(--gold)" aria-hidden="true"><use href="#i-check-c"/></svg>Android Mobile ও Android TV-এর জন্য তৈরি।</p>
+
+        <div class="trust">
+          <span><svg class="i" aria-hidden="true"><use href="#i-radar"/></svg>স্বয়ংক্রিয় কনটেন্ট আবিষ্কার</span>
+          <span><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>একাধিক সোর্স</span>
+          <span><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg>রিমোট-বান্ধব</span>
+        </div>
+      </div>
+
+      <!-- Abstract interface shapes only. No artwork, no posters. -->
+      <div class="stage" aria-hidden="true">
+        <div class="tvset">
+          <div class="topbar">
+            <span class="logo-dot"></span>
+            <span class="sk" style="width:52px"></span>
+            <span class="sk" style="width:26px;margin-left:auto"></span>
+            <span class="sk" style="width:26px"></span>
+            <span class="sk" style="width:26px"></span>
+          </div>
+          <div class="row">
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+          </div>
+          <div class="big"></div>
+          <div class="row">
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span><span class="tile"></span>
+          </div>
+        </div>
+        <div class="phoneset">
+          <div class="notch"></div>
+          <div class="tile"></div>
+          <div class="tile" style="height:56px"></div>
+          <div class="tile"></div>
+          <div class="tile"></div>
+        </div>
+        <span class="badge-float"><svg class="i" aria-hidden="true"><use href="#i-live"/></svg>Live TV · Smart Discovery</span>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b id="statCh">—</b><span>লাইভ চ্যানেল</span></div>
+      <div class="stat"><b>2</b><span>ডিভাইস ধরন</span></div>
+      <div class="stat"><b>8</b><span>প্রধান ফিচার</span></div>
+      <div class="stat"><b>100%</b><span>বাংলা ইন্টারফেস</span></div>
+    </div>
+
+    <!-- ── features ── -->
+    <section class="s" id="features">
+      <span class="eyebrow">App Features</span>
+      <h2 class="sh">এক অ্যাপে বিনোদনের অসংখ্য সুবিধা</h2>
+      <p class="sub">STAY HOME-এর প্রতিটি ফিচার তৈরি হয়েছে সহজ ব্যবহারের কথা ভেবে — ফোনে হোক বা টেলিভিশনে।</p>
+
+      <div class="grid3">
+        <article class="fcard rv">
+          <div class="fico"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></div>
+          <h3>Movies &amp; Web Series</h3>
+          <p>বিভিন্ন ধরনের মুভি ও সিরিজ খুঁজে পাওয়ার সুবিধা — একই জায়গা থেকে।</p>
+        </article>
+        <article class="fcard rv">
+          <div class="fico"><svg class="i" aria-hidden="true"><use href="#i-live"/></svg></div>
+          <h3>Live TV</h3>
+          <p>বিভিন্ন উপলব্ধ Live TV Channel উপভোগ করার সুবিধা।</p>
+        </article>
+        <article class="fcard rv">
+          <div class="fico"><svg class="i" aria-hidden="true"><use href="#i-radar"/></svg></div>
+          <h3>Smart Content Discovery</h3>
+          <p>বিভিন্ন কনটেন্ট সোর্স স্বয়ংক্রিয়ভাবে খুঁজে পাওয়ার সুবিধা।</p>
+        </article>
+        <article class="fcard rv">
+          <div class="fico"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></div>
+          <h3>BDIX FTP Support</h3>
+          <p>বাংলাদেশের উপলব্ধ BDIX FTP সার্ভার খুঁজে কনটেন্ট সাজানোর সুবিধা।</p>
+        </article>
+        <article class="fcard rv">
+          <div class="fico"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></div>
+          <h3>Multiple Content Sources</h3>
+          <p>বিভিন্ন সমর্থিত সোর্স থেকে কনটেন্ট আবিষ্কার।</p>
+        </article>
+        <article class="fcard rv">
+          <div class="fico"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></div>
+          <h3>Smart Categories</h3>
+          <p>কনটেন্ট ক্যাটাগরি অনুযায়ী সাজানোর সুবিধা।</p>
+        </article>
+        <article class="fcard rv">
+          <div class="fico"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg></div>
+          <h3>Android TV Support</h3>
+          <p>বড় স্ক্রিনে সহজে ব্যবহার করার সুবিধা।</p>
+        </article>
+        <article class="fcard rv">
+          <div class="fico"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></div>
+          <h3>User-Friendly Interface</h3>
+          <p>সহজ ও সুন্দর অ্যাপ অভিজ্ঞতা।</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── how it works ── -->
+    <section class="s" id="how">
+      <span class="eyebrow">How It Works</span>
+      <h2 class="sh">কীভাবে কাজ করে STAY HOME?</h2>
+      <p class="sub">চারটি সহজ ধাপে অ্যাপটি চালু হয়ে যায় — কোনো জটিল সেটআপ নেই।</p>
+
+      <div class="steps">
+        <div class="step rv">
+          <div class="n">1</div>
+          <h3>Download &amp; Install</h3>
+          <p>ওয়েবসাইট থেকে অ্যাপ ডাউনলোড করে ইনস্টল করুন।</p>
+        </div>
+        <div class="step rv">
+          <div class="n">2</div>
+          <h3>Discover Sources</h3>
+          <p>অ্যাপ বিভিন্ন উপলব্ধ সার্ভার ও কনটেন্ট সোর্স খুঁজে বের করে।</p>
+        </div>
+        <div class="step rv">
+          <div class="n">3</div>
+          <h3>Organize Content</h3>
+          <p>পাওয়া কনটেন্টগুলো ক্যাটাগরি ও প্রয়োজনীয় তথ্য অনুযায়ী সাজানো হয়।</p>
+        </div>
+        <div class="step rv">
+          <div class="n">4</div>
+          <h3>Enjoy Entertainment</h3>
+          <p>অ্যাপের মধ্যে নিজের পছন্দের কনটেন্ট খুঁজে উপভোগ করুন।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── compatibility ── -->
+    <section class="s" id="compat">
+      <span class="eyebrow">Compatibility</span>
+      <h2 class="sh">আপনার পছন্দের ডিভাইসেই উপভোগ করুন</h2>
+      <p class="sub">একই অ্যাপ, দুটি অভিজ্ঞতা — হাতের মুঠোয় ফোন আর ঘরের বড় স্ক্রিনে।</p>
+
+      <div class="compat">
+        <article class="ccard rv">
+          <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></div>
+          <span class="tag">Mobile</span>
+          <h3>Android Mobile</h3>
+          <ul>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Smartphone-friendly Interface</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Easy Navigation</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Smooth Experience</span></li>
+          </ul>
+        </article>
+        <article class="ccard rv">
+          <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg></div>
+          <span class="tag">Television</span>
+          <h3>Android TV</h3>
+          <ul>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Large Screen Interface</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Remote Control Navigation</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>TV-friendly Layout</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── why choose ── -->
+    <section class="s" id="why">
+      <span class="eyebrow">Why STAY HOME</span>
+      <h2 class="sh">কেন বেছে নেবেন STAY HOME?</h2>
+      <div class="why">
+        <div><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg><span>একাধিক কনটেন্ট সোর্স ব্যবহারের সুবিধা।</span></div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg><span>স্বয়ংক্রিয় কনটেন্ট আবিষ্কার।</span></div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg><span>সুন্দর ক্যাটাগরি-ভিত্তিক Interface।</span></div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg><span>সহজ Navigation।</span></div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg><span>Android Mobile ও Android TV Support।</span></div>
+        <div><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg><span>নিয়মিত উন্নয়ন ও নতুন সুবিধা যুক্ত করার সুযোগ।</span></div>
+      </div>
+    </section>
+
+    <!-- ── live tv (auto-monitored catalogue) ── -->
+    <section class="s" id="live">
+      <div class="live-hd">
+        <div>
+          <span class="eyebrow">Live TV</span>
+          <h2 class="sh">এক জায়গায় লাইভ টিভি</h2>
+          <p class="sub">অ্যাপের ভেতরে থাকা এই চ্যানেল তালিকা স্বয়ংক্রিয়ভাবে যাচাই করা হয় — কাজ না করা লিংক তালিকা থেকে সরে যায়, আবার চালু হলে ফিরে আসে। কোনো ম্যানুয়াল কাজ লাগে না।</p>
+        </div>
+        <span class="live-kpi"><i class="dot" aria-hidden="true"></i><span id="liveTotal">চ্যানেল লোড হচ্ছে…</span></span>
+      </div>
+
+      <div class="tabs" id="liveTabs" role="tablist" aria-label="চ্যানেল ক্যাটাগরি"></div>
+      <div class="chgrid" id="liveGrid" role="tabpanel" aria-live="polite"></div>
+      <div class="live-more" id="liveMoreWrap" hidden>
+        <button class="btn outline sm" type="button" id="liveMore">আরও চ্যানেল দেখুন</button>
+      </div>
+      <p class="live-note">প্রতিটি চ্যানেলের লিংক নিয়মিত স্বয়ংক্রিয়ভাবে পরীক্ষা করা হয়। চ্যানেল দেখতে STAY HOME অ্যাপ ব্যবহার করুন।</p>
+    </section>
+
+    <!-- ── faq ── -->
+    <section class="s" id="faq">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sh">সাধারণ জিজ্ঞাসা</h2>
+
+      <div class="faq">
+        <details class="rv">
+          <summary>STAY HOME কী?</summary>
+          <div class="ans">STAY HOME একটি Android অ্যাপ, যেখানে মুভি, ওয়েব সিরিজ, টিভি শো, অ্যানিমেশন, কার্টুন ও লাইভ টিভি একসাথে দেখা যায়। অ্যাপটি নিজেই উপলব্ধ কনটেন্ট সোর্স ও সার্ভার খুঁজে বের করে ক্যাটাগরি অনুযায়ী সাজিয়ে দেখায়।</div>
+        </details>
+        <details class="rv">
+          <summary>কীভাবে অ্যাপ ডাউনলোড করব?</summary>
+          <div class="ans">এই পেজের যেকোনো “Download App” বাটনে চাপ দিলে APK ফাইল নামবে। ডাউনলোড শেষে ফাইলটি খুলুন এবং অনুমতি চাইলে Settings → “Allow from this source” চালু করে ইনস্টল সম্পন্ন করুন।</div>
+        </details>
+        <details class="rv">
+          <summary>অ্যাপটি কি Android Mobile-এ ব্যবহার করা যাবে?</summary>
+          <div class="ans">হ্যাঁ। Android 5.1 (API 22) বা তার পরের যেকোনো Android ফোন ও ট্যাবে অ্যাপটি চলে। মোবাইলের জন্য আলাদা বিল্ড ব্যবহার করা হয়, যাতে ইন্টারফেসটি স্মার্টফোনের স্ক্রিনে সহজ ও স্বাভাবিক লাগে।</div>
+        </details>
+        <details class="rv">
+          <summary>Android TV-তে কি ব্যবহার করা যাবে?</summary>
+          <div class="ans">হ্যাঁ। Android TV, Mi Box ও অন্যান্য Android টিভি বক্সের জন্য আলাদা TV বিল্ড দেওয়া হয়। এতে বড় স্ক্রিনের লেআউট ও রিমোট কন্ট্রোল দিয়ে নেভিগেশন থাকে।</div>
+        </details>
+        <details class="rv">
+          <summary>অ্যাপটি কীভাবে বিভিন্ন সার্ভার খুঁজে পায়?</summary>
+          <div class="ans">অ্যাপ চালু হলে সমর্থিত কনটেন্ট সোর্স ও সার্ভারের তালিকা যাচাই করে, যেগুলো আপনার নেটওয়ার্কে সক্রিয় ও ব্যবহারযোগ্য সেগুলো খুঁজে নেয়। এরপর পাওয়া কনটেন্ট ক্যাটাগরি ও তথ্য অনুযায়ী সাজিয়ে দেখানো হয় — আপনাকে আলাদা করে সার্ভার খুঁজতে হয় না।</div>
+        </details>
+        <details class="rv">
+          <summary>BDIX FTP সার্ভার ছাড়াও কি অন্য Content Source ব্যবহার করা যায়?</summary>
+          <div class="ans">হ্যাঁ। BDIX FTP অ্যাপের একটি বিশেষ সুবিধা, কিন্তু একমাত্র সোর্স নয়। অ্যাপ একাধিক সমর্থিত কনটেন্ট সোর্সের সাথে কাজ করে এবং সেই সোর্সগুলো থেকেও কনটেন্ট খুঁজে এনে একসাথে দেখায়।</div>
+        </details>
+        <details class="rv">
+          <summary>অ্যাপ ব্যবহার করতে কি ইন্টারনেট সংযোগ প্রয়োজন?</summary>
+          <div class="ans">কনটেন্ট আসে সার্ভার থেকে, তাই একটি সক্রিয় নেটওয়ার্ক সংযোগ প্রয়োজন। BDIX-এর ভেতরের সার্ভার ব্যবহার করলে ইন্টারনেটের বদলে আপনার ISP-র নেটওয়ার্ক সংযোগই যথেষ্ট হতে পারে। এছাড়া অন্যান্য সোর্স ব্যবহার করতে ইন্টারনেট লাগবে।</div>
+        </details>
+        <details class="rv">
+          <summary>অ্যাপটি কি বিনামূল্যে ব্যবহার করা যায়?</summary>
+          <div class="ans">অ্যাপ ডাউনলোড ও লাইভ টিভি সেকশন ব্যবহার করা যায় বিনামূল্যে। মুভি ও সিরিজসহ সম্পূর্ণ অ্যাক্সেসের জন্য অ্যাকাউন্ট সক্রিয়করণ প্রয়োজন — অ্যাকাউন্ট খোলার পর ট্রায়াল সময়সীমা ও অ্যাক্সেসের বিস্তারিত তথ্য অ্যাপের ভেতরেই দেখতে পাবেন।</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ── download / final cta ── -->
+    <section class="s" id="download" style="border-top:0;padding-top:0">
+      <div class="cta">
+        <h2>আপনার বিনোদনের নতুন অভিজ্ঞতা শুরু হোক STAY HOME-এর সঙ্গে!</h2>
+        <p>আজই STAY HOME অ্যাপ ডাউনলোড করুন এবং আপনার পছন্দের বিনোদন উপভোগ করুন আরও সহজভাবে।</p>
+        <div class="btns">
+          <a class="btn primary" data-apk="mobile-arm64" data-file="STAY-HOME-Mobile-arm64" href="https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-Mobile-arm64-v8a.apk">
+            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+            <span>Download STAY HOME<small>Mobile · <span id="apkver">2.0.8</span></small></span>
+          </a>
+          <a class="btn outline" data-apk="tv-arm64" data-file="STAY-HOME-TV-arm64" href="https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-TV-arm64-v8a.apk">
+            <svg class="i" aria-hidden="true"><use href="#i-tv"/></svg>
+            <span>Android TV Version<small>TV · 64-bit</small></span>
+          </a>
+        </div>
+        <p style="margin-top:18px;font-size:12px;color:var(--dimmer)">ইনস্টল করার সময় “Unknown apps” জিজ্ঞেস করলে → Settings → <b style="color:#fff">Allow from this source</b>।</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ── footer ── -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ftgrid">
+      <div>
+        <a class="brand" href="#home">
+          <img src="./icon.svg" alt="STAY HOME লোগো" width="32" height="32" />
+          <div><b>STAY HOME</b><small>ENTERTAINMENT</small></div>
+        </a>
+        <p class="ftabout">মুভি, ওয়েব সিরিজ, কার্টুন আর লাইভ টিভি — এক অ্যাপে, Android মোবাইল ও Android TV-তে।</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a id="ftWa" href="https://wa.me/8801676714139" target="_blank" rel="noopener">Contact Us</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <a data-apk="mobile-arm64" data-file="STAY-HOME-Mobile-arm64" href="https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-Mobile-arm64-v8a.apk">Android Mobile (64-bit)</a>
+        <a data-apk="mobile-armv7" data-file="STAY-HOME-Mobile-armv7" href="https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-Mobile-armeabi-v7a.apk">Android Mobile (32-bit)</a>
+        <a data-apk="tv-arm64" data-file="STAY-HOME-TV-arm64" href="https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-TV-arm64-v8a.apk">Android TV (64-bit)</a>
+        <a data-apk="tv-armv7" data-file="STAY-HOME-TV-armv7" href="https://github.com/CommercialBible/STAY-HOME-RELEASES/releases/download/beta/STAY-HOME-TV-armeabi-v7a.apk">Android TV (32-bit)</a>
+      </div>
+    </div>
+    <div class="ftbottom">
+      <span>© <span id="yr">2025</span> STAY HOME. All rights reserved.</span>
+      <span>Android Mobile · Android TV</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── admin sign-in sheet ── -->
+<div class="modal" id="amodal" role="dialog" aria-modal="true" aria-labelledby="amodalTitle">
+  <div class="sheet">
+    <button class="x" id="aclose" type="button" aria-label="বন্ধ করুন">×</button>
+    <div class="brand"><img src="./icon.svg" alt="" width="32" height="32" /><div><b>STAY HOME</b><small>ADMIN</small></div></div>
+    <h3 id="amodalTitle">Admin Sign in</h3>
+    <p class="sub2">STAY HOME Admin</p>
+    <form id="aform">
+      <div class="fld">
+        <label for="au">User</label>
+        <input id="au" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required />
+      </div>
+      <div class="fld">
+        <label for="ap">Password</label>
+        <input id="ap" type="password" autocomplete="current-password" required />
+      </div>
+      <p class="ferr" id="aerr" role="alert"></p>
+      <button class="btn primary" type="submit" id="asub">
+        <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Sign in
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var CN={BD:'Bangladesh',IN:'India',PK:'Pakistan',US:'USA',GB:'UK',CA:'Canada',AU:'Australia',AE:'UAE',QA:'Qatar',SA:'Saudi Arabia',
+    SG:'Singapore',MY:'Malaysia',FR:'France',DE:'Germany',JP:'Japan',KR:'Korea',TR:'Turkey',IT:'Italy',ES:'Spain',NL:'Netherlands',
+    RU:'Russia',CN:'China',TH:'Thailand',ID:'Indonesia',PH:'Philippines',NP:'Nepal',LK:'Sri Lanka',BT:'Bhutan',MV:'Maldives',
+    IR:'Iran',IQ:'Iraq',EG:'Egypt',ZA:'South Africa',BR:'Brazil',MX:'Mexico',AR:'Argentina',SE:'Sweden',NO:'Norway',DK:'Denmark',
+    FI:'Finland',PL:'Poland',PT:'Portugal',GR:'Greece',IE:'Ireland',CH:'Switzerland',AT:'Austria',BE:'Belgium',UA:'Ukraine',
+    RO:'Romania',CZ:'Czechia',HU:'Hungary',BG:'Bulgaria',HR:'Croatia',RS:'Serbia',IL:'Israel',KW:'Kuwait',OM:'Oman',BH:'Bahrain',
+    JO:'Jordan',LB:'Lebanon',SY:'Syria',AF:'Afghanistan',KH:'Cambodia',VN:'Vietnam',MM:'Myanmar',TW:'Taiwan',HK:'Hong Kong',
+    MO:'Macau',MN:'Mongolia',KZ:'Kazakhstan',UZ:'Uzbekistan',NG:'Nigeria',KE:'Kenya',GH:'Ghana',ET:'Ethiopia',TZ:'Tanzania',
+    MA:'Morocco',TN:'Tunisia',DZ:'Algeria',CL:'Chile',CO:'Colombia',PE:'Peru',VE:'Venezuela',EC:'Ecuador',UY:'Uruguay',
+    AL:'Albania',MK:'N. Macedonia',SI:'Slovenia',SK:'Slovakia',LT:'Lithuania',LV:'Latvia',EE:'Estonia',BY:'Belarus',MD:'Moldova',
+    GE:'Georgia',AM:'Armenia',AZ:'Azerbaijan',CY:'Cyprus',MT:'Malta',IS:'Iceland',LU:'Luxembourg',MC:'Monaco',AD:'Andorra',
+    NZ:'New Zealand',FJ:'Fiji',JM:'Jamaica',TT:'Trinidad',BS:'Bahamas',BB:'Barbados',CR:'Costa Rica',PA:'Panama',GT:'Guatemala',
+    HN:'Honduras',SV:'El Salvador',NI:'Nicaragua',DO:'Dominican Rep.',PR:'Puerto Rico',CU:'Cuba',HT:'Haiti',BO:'Bolivia',
+    PY:'Paraguay',SN:'Senegal',CI:'Ivory Coast',CM:'Cameroon',UG:'Uganda',ZW:'Zimbabwe',ZM:'Zambia',MZ:'Mozambique',
+    AO:'Angola',SD:'Sudan',LY:'Libya',YE:'Yemen',SO:'Somalia',SS:'S. Sudan',RW:'Rwanda',BW:'Botswana',NA:'Namibia',
+    MU:'Mauritius',MG:'Madagascar',ML:'Mali',BF:'Burkina Faso',NE:'Niger',TD:'Chad',GN:'Guinea',BJ:'Benin',TG:'Togo',
+    SL:'Sierra Leone',LR:'Liberia',GM:'Gambia',GW:'Guinea-Bissau',MR:'Mauritania',CV:'Cape Verde',GA:'Gabon',CG:'Congo',
+    CD:'DR Congo',CF:'C. African Rep.',GQ:'Eq. Guinea',DJ:'Djibouti',ER:'Eritrea',MW:'Malawi',LS:'Lesotho',SZ:'Eswatini',
+    KM:'Comoros',SC:'Seychelles',ST:'São Tomé',XK:'Kosovo',PS:'Palestine',BN:'Brunei',LA:'Laos',TL:'Timor-Leste',
+    PG:'Papua N.G.',SB:'Solomon Is.',VU:'Vanuatu',WS:'Samoa',TO:'Tonga',NC:'New Caledonia',PF:'Fr. Polynesia',GU:'Guam'};
+
+  /* The tag the prober publishes, mapped to the label printed on a card. Order matters: the first
+     tag that matches becomes the visible category, so a "BD news" channel reads as News. */
+  var CAT_ORDER=[['news','News'],['sports','Sports'],['entertainment','Entertainment'],
+                 ['bangla','Bangla TV'],['bangladesh','Bangladesh'],['india','India'],['international','International TV']];
+
+  function categoryOf(ch){
+    for(var i=0;i<CAT_ORDER.length;i++){
+      if(ch.tags && ch.tags.indexOf(CAT_ORDER[i][0])>-1) return CAT_ORDER[i][1];
+    }
+    return 'Live TV';
+  }
+  function countryOf(ch){ return CN[ch.country] || ch.country || 'International'; }
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  /* ── tabs: All first, then exactly the regions the brief names ── */
+  var TABS=[['all','All Channels'],['bangladesh','Bangladesh'],['india','India'],['bangla','Bangla TV'],
+            ['news','News'],['sports','Sports'],['entertainment','Entertainment'],['international','International TV']];
+  var PAGE=24;
+  var ALL=[], byTab={}, active='all', shown=PAGE;
+
+  var tabsEl=document.getElementById('liveTabs'),
+      gridEl=document.getElementById('liveGrid'),
+      moreWrap=document.getElementById('liveMoreWrap'),
+      moreBtn=document.getElementById('liveMore'),
+      totalEl=document.getElementById('liveTotal'),
+      statEl=document.getElementById('statCh');
+
+  function matches(ch,tab){
+    return tab==='all' ? true : (ch.tags||[]).indexOf(tab)>-1;
+  }
+
+  function cardHTML(ch){
+    var name=esc(ch.name), cc=esc(countryOf(ch)), cat=esc(categoryOf(ch));
+    var initials=esc((ch.name||'?').replace(/[^A-Za-z\u0980-\u09FF]/g,'').slice(0,2).toUpperCase()||'TV');
+    // The logo is a third-party host. It carries width/height and loading=lazy so a large grid never
+    // blocks the hero paint; when it 404s the initials underneath show through instead of a gap.
+    var img=ch.logo
+      ? '<img src="'+esc(ch.logo)+'" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" />'
+      : '';
+    return '<a class="ch" href="./app/#/free-live" title="'+name+' — STAY HOME অ্যাপে দেখুন">'+
+           '<span class="lg">'+img+'<span>'+initials+'</span></span>'+
+           '<span class="meta"><span class="nm">'+name+'</span>'+
+           '<span class="cc">'+cc+' <em>'+cat+'</em></span></span></a>';
+  }
+
+  function render(){
+    var list=byTab[active]||[];
+    var slice=list.slice(0,shown);
+    gridEl.innerHTML = slice.length
+      ? slice.map(cardHTML).join('')
+      : '<div class="live-empty">এই ক্যাটাগরিতে এখন কোনো যাচাইকৃত চ্যানেল নেই। তালিকা স্বয়ংক্রিয়ভাবে আপডেট হয়, একটু পরে আবার দেখুন।</div>';
+    moreWrap.hidden = list.length<=shown;
+  }
+
+  function renderTabs(){
+    tabsEl.innerHTML = TABS.map(function(t){
+      var n=byTab[t[0]]?byTab[t[0]].length:0;
+      return '<button class="tab" type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===active)+'">'+
+             t[1]+' <b>'+n+'</b></button>';
+    }).join('');
+  }
+
+  tabsEl.addEventListener('click',function(e){
+    var b=e.target.closest('.tab'); if(!b) return;
+    active=b.dataset.tab; shown=PAGE;
+    tabsEl.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',String(x===b));});
+    render();
+  });
+  moreBtn.addEventListener('click',function(){ shown+=PAGE; render(); });
+
+  fetch('/live/channels.json',{cache:'no-store'})
+    .then(function(r){ return r.ok?r.json():null; })
+    .then(function(list){
+      if(!Array.isArray(list)||!list.length) throw new Error('empty');
+      ALL=list;
+      byTab={all:list};
+      TABS.forEach(function(t){ if(t[0]!=='all') byTab[t[0]]=list.filter(function(c){return matches(c,t[0]);}); });
+      renderTabs(); render();
+      totalEl.textContent=list.length.toLocaleString('en-US')+' লাইভ চ্যানেল';
+      statEl.textContent=list.length.toLocaleString('en-US');
+    })
+    .catch(function(){
+      gridEl.innerHTML='<div class="live-empty">চ্যানেল তালিকা এখন লোড করা যাচ্ছে না। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।</div>';
+      totalEl.textContent='তালিকা unavailable';
+    });
+
+  /* ── APK links come from Firestore so the admin never needs a redeploy ── */
+  var PROJECT='stay-home-b3732', KEY='AIzaSyBb7vFIR1in7LneHQNCDwRZJ_DdBVxT4QY', HERE='/apk/';
+  // Admin builds are deliberately absent: they are only offered from inside the admin login panel.
+  //
+  // ## Why these file names carry no version
+  //
+  // They used to. Every release had to edit this file, and the one time that edit was missed the page
+  // advertised `…-v1.9.6.bin` while `/apk/` only held `…-v2.0.0.bin`. Because of the catch-all SPA
+  // rewrite in firebase.json, a missing path does not 404 — it returns `index.html` with HTTP 200, so
+  // the browser saved a 68.99 KB web page named `stay-home.apk`. That was the "download doesn't work"
+  // report, and the build had nothing wrong with it.
+  //
+  // The packages are now published under names that never change (`STAY-HOME-Mobile-arm64.bin`,
+  // …-armv7, …-TV-arm64, …-TV-armv7) and the build writes those aliases next to the versioned files.
+  // A download link therefore cannot go stale: it is the same URL for 2.0.1, 2.1.0 and beyond.
+  // The version is still *shown* — it just is no longer part of the path.
+  var APK_VERSION='2.0.8';
+  var FALLBACK={'mobile-arm64':'STAY-HOME-Mobile-arm64.bin','mobile-armv7':'STAY-HOME-Mobile-armv7.bin',
+                'tv-arm64':'STAY-HOME-TV-arm64.bin','tv-armv7':'STAY-HOME-TV-armv7.bin'};
+  /**
+   * Turn any release URL into the stable, unversioned one — or leave a foreign URL alone.
+   *
+   * Firestore still stores versioned addresses (the in-app updater needs an exact file per release),
+   * and a stale document would otherwise re-break this page — which is precisely how the download
+   * came to serve `index.html`. Anything served from either of our two hosts is rewritten to the
+   * alias; a genuinely external URL (a GitHub release, say) is passed through untouched.
+   */
+  function stableName(f){
+    if(!f) return '';
+    var ours=f.match(/^https?:\/\/(?:bdix-stay-home|stay-home-b3732)\.(?:web\.app|firebaseapp\.com)(\/.*)?$/i);
+    if(/^https?:/i.test(f) && !ours) return f;   // external host → trust it exactly as given
+    var pathOnly=ours ? (ours[1]||'/') : f;      // for our own URLs, keep only the path
+    var base=pathOnly.split('/').pop()
+      .replace(/^(STAY-HOME-(?:Mobile|TV|Admin)-(?:arm64|armv7))-v[\d.]+(\.bin)$/i,'$1$2');
+    return HERE+base;
+  }
+
+  function unwrap(doc){
+    var o={}; if(!doc||!doc.fields) return o;
+    Object.keys(doc.fields).forEach(function(k){
+      var f=doc.fields[k];
+      if('stringValue' in f) o[k]=f.stringValue;
+      else if('integerValue' in f) o[k]=+f.integerValue;
+      else if('mapValue' in f){
+        o[k]={}; var sub=f.mapValue.fields||{};
+        Object.keys(sub).forEach(function(kk){ if('stringValue' in sub[kk]) o[k][kk]=sub[kk].stringValue; });
+      }
+    });
+    return o;
+  }
+  function wire(files,version){
+    var map={};
+    Object.keys(FALLBACK).forEach(function(k){
+      // An admin-supplied `files` map is honoured only for the public builds. Filtering here rather
+      // than trusting the document means a stale or hand-edited config cannot re-expose an admin APK
+      // on the public page.
+      var v=(files||{})[k];
+      map[k]=/^admin-/i.test(k) ? FALLBACK[k] : (v||FALLBACK[k]);
+    });
+    /* MIRROR: hrefs here are already GitHub Release assets and must stay that way. Only the
+         version label below is still wanted, so the Firestore URL is applied on the real host only. */
+    var mirrorHost = location.hostname.endsWith('github.io');
+    document.querySelectorAll('[data-apk]').forEach(function(a){
+      var f=map[a.getAttribute('data-apk')]; if(!f) return;
+      if (!mirrorHost) {
+        var href=stableName(f);
+        if(!href) return;
+        a.setAttribute('href', href);
+      }
+
+      /**
+       * The saved file name carries the version — `STAY-HOME-Mobile-arm64-v2.2.0.apk`.
+       *
+       * A viewer who downloads two builds a month apart otherwise ends up with
+       * `stay-home.apk` and `stay-home (1).apk` and no way to tell which is which when they
+       * report a problem. The version is the one thing they can read back to us.
+       *
+       * `data-file` is the stem (`STAY-HOME-Mobile-arm64`). The version comes from `version`,
+       * which is the same value stamped into `#apkver` — so the label on the button and the name
+       * of the file can never disagree.
+       *
+       * Only set when we actually know a version: `download="…-vundefined.apk"` would be worse
+       * than letting the server name the file.
+       */
+      var stem=a.getAttribute('data-file');
+      if(stem && version && /^\d+\.\d+/.test(version)){
+        a.setAttribute('download', stem+'-v'+version+'.apk');
+      }
+
+      // Kept even with `download` present: it does not leak the referrer to GitHub, which is the
+      // only thing `noopener` was ever here for.
+      a.setAttribute('rel','noopener');
+    });
+    if(version){ var v=document.getElementById('apkver'); if(v) v.textContent=version; }
+  }
+  wire({},null);
+
+  fetch('https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents/settings/appConfig?key='+KEY)
+    .then(function(r){ return r.ok?r.json():null; })
+    .then(function(doc){
+      var c=unwrap(doc), files={};
+      /* ── Precedence: the nested `apk` map WINS over the old flat keys ──
+       *
+       * This order used to be the other way round, and it silently broke the owner's controls.
+       * `settings/appConfig` carried BOTH shapes: the `apk` map that the admin panel's
+       * "মূল্য ও APK লিংক" section writes, and five flat keys (`apkMobileUrl`, `apkMobileUrlV7`,
+       * `apkTvUrl`, `apkTvUrlV7`) left over from an earlier panel build. Those flat keys still
+       * pointed at this site's own `/apk/*.bin` files, and because they were applied LAST they
+       * overwrote every GitHub URL the owner saved: the panel showed the GitHub address, Firestore
+       * stored it, and this page went on handing out `.bin` links from the Firebase host.
+       *
+       * That is exactly what a bandwidth cap makes expensive — the download that counts against
+       * the 10 GB free tier is the one served from here. So the panel's map is authoritative now.
+       * The flat keys are still read, but only as a fallback for a project that never had an `apk`
+       * map (an older document, or one seeded by hand), so nothing that used to work goes dark.
+       */
+      if(c.apk){
+        files['mobile-arm64']=c.apk.mobile;
+        files['mobile-armv7']=c.apk.mobileV7;
+        files['tv-arm64']    =c.apk.tv;
+        files['tv-armv7']    =c.apk.tvV7;
+      }
+      if(!files['mobile-arm64'] && c.apkMobileUrl)   files['mobile-arm64']=c.apkMobileUrl;
+      if(!files['mobile-armv7'] && c.apkMobileUrlV7) files['mobile-armv7']=c.apkMobileUrlV7;
+      if(!files['tv-arm64']     && c.apkTvUrl)       files['tv-arm64']    =c.apkTvUrl;
+      if(!files['tv-armv7']     && c.apkTvUrlV7)     files['tv-armv7']    =c.apkTvUrlV7;
+      // Only accept a remote version that is not older than the bundled one. Comparing numerically
+      // per dotted segment avoids the string trap where '1.10.0' sorts before '1.9.0'.
+      var remote=(c.apk&&c.apk.version)||c.version||'';
+      var newer=remote && remote.split('.').map(Number).reduce(function(acc,n,i){
+        if(acc!==0) return acc;
+        var mine=(APK_VERSION.split('.').map(Number)[i]||0);
+        return n===mine?0:(n>mine?1:-1);
+      },0)>0;
+      wire(files,newer?remote:APK_VERSION);
+      if(c.whatsapp){
+        var w=document.getElementById('ftWa');
+        if(w) w.setAttribute('href','https://wa.me/88'+String(c.whatsapp).replace(/\D/g,''));
+      }
+    })
+    .catch(function(){});
+
+  /* ── current year in the footer ── */
+  document.getElementById('yr').textContent=String(new Date().getFullYear());
+
+  /* ── header shadow ── */
+  var top=document.getElementById('top');
+  function onScroll(){ top.classList.toggle('scrolled', window.scrollY>8); }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* ── mobile drawer ── */
+  var burger=document.getElementById('burger'), drawer=document.getElementById('drawer');
+  function setDrawer(open){
+    drawer.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',String(open));
+    burger.setAttribute('aria-label',open?'মেনু বন্ধ করুন':'মেনু খুলুন');
+  }
+  burger.addEventListener('click',function(){ setDrawer(!drawer.classList.contains('open')); });
+  drawer.addEventListener('click',function(e){ if(e.target.tagName==='A') setDrawer(false); });
+  addEventListener('resize',function(){ if(innerWidth>900) setDrawer(false); },{passive:true});
+
+  /* ── scroll reveal ── */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ── admin sheet ── */
+  var modal=document.getElementById('amodal'), err=document.getElementById('aerr'),
+      sub=document.getElementById('asub'), lastFocus=null;
+  /* The sheet fades in over ~200ms and an input inside a `visibility:hidden` subtree cannot take
+     focus, so the first focus() can be dropped. Try immediately, then twice more — once mid
+     transition and once after it — and stop as soon as the field actually holds focus. */
+  function focusUser(){
+    var au=document.getElementById('au');
+    if(!au || document.activeElement===au) return;
+    au.focus();
+  }
+  function openM(){
+    lastFocus=document.activeElement;
+    modal.classList.add('open'); document.body.style.overflow='hidden';
+    focusUser();
+    setTimeout(focusUser,90);
+    setTimeout(focusUser,260);
+  }
+  function closeM(){
+    modal.classList.remove('open'); document.body.style.overflow=''; err.textContent='';
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById('openAdmin').addEventListener('click',openM);
+  document.getElementById('drawerAdmin').addEventListener('click',function(e){ e.preventDefault(); setDrawer(false); openM(); });
+  document.getElementById('aclose').addEventListener('click',closeM);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeM(); });
+  addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    if(modal.classList.contains('open')) closeM();
+    else if(drawer.classList.contains('open')) setDrawer(false);
+  });
+
+  var ADMIN_APP='/app/#/admin', sdk=null;
+  function loadSdk(){
+    if(sdk) return sdk;
+    sdk=Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')
+    ]).then(function(m){
+      var app=m[0].initializeApp({
+        apiKey:KEY, authDomain:'stay-home-b3732.firebaseapp.com', projectId:PROJECT,
+        storageBucket:'stay-home-b3732.firebasestorage.app',
+        messagingSenderId:'660848315425', appId:'1:660848315425:web:ae30c555f420faece52760'
+      });
+      var auth=m[1].getAuth(app);
+      /* Persistence must settle first: the panel at /app/ is the same origin and restores this
+         session from IndexedDB. Without it the panel opens signed out. */
+      return m[1].setPersistence(auth,m[1].browserLocalPersistence).then(function(){
+        return {auth:auth,m:m[1]};
+      });
+    });
+    return sdk;
+  }
+
+  document.getElementById('aform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var u=document.getElementById('au').value.trim().toLowerCase();
+    var p=document.getElementById('ap').value;
+    if(!u||!p){ err.textContent='User and password are required'; return; }
+    var email=u.indexOf('@')>-1 ? u : (u+'@custom.bdix.local');
+    err.textContent=''; sub.disabled=true; sub.textContent='Signing in…';
+
+    loadSdk()
+      .then(function(x){ return x.m.signInWithEmailAndPassword(x.auth,email,p); })
+      .catch(function(ex){
+        var c=(ex&&ex.code)||'';
+        err.textContent = /wrong-password|user-not-found|invalid-credential|invalid-email/i.test(c) ? 'Wrong user or password'
+          : /too-many-requests/i.test(c) ? 'Too many attempts — try again later'
+          : /network/i.test(c) ? 'Network error — try again'
+          : 'Could not sign in';
+      })
+      .then(function(){
+        sub.disabled=false;
+        sub.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Sign in';
+        if(!err.textContent) location.href=ADMIN_APP;
+      });
+  });
+})();
+</script>
+</body>
+</html>

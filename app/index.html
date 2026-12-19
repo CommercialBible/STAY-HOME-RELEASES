@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="bn" translate="no">
+  <head>
+    <script type="module" src="./assets/polyfills-CVwmSgR3.js"></script>
+
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07070a" />
+    <meta name="description" content="STAY HOME — সব BDIX FTP আর লাইভ টিভি সার্ভারের মুভি, সিরিজ, অ্যানিমেশন এক জায়গায়। Free & open source." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>STAY HOME</title>
+
+    <!--
+      Boot watchdog.
+
+      The Android TV build was reported as a blank white screen after install. Three different
+      failures all produce that symptom and none of them leaves a stack trace on the TV:
+
+        1. A JS parse error in the first module. The WebView shows the raw page and nothing paints,
+           because `#root` is empty and the body background is applied by a CSS file that never
+           loaded either.
+        2. `createRoot(...).render()` throwing — a corrupt local-storage value, an IndexedDB
+           failure, a missing plugin.
+        3. The bundle taking longer than the WebView will wait on a cold 2019-era TV box.
+
+      So the background is set here, inline, before any stylesheet: a TV that paints no React at all
+      shows black rather than white, which on a TV reads as "loading", not "crashed".
+
+      The watchdog below then replaces `#root` with a legible message plus a reload button if React
+      has not mounted within the deadline. `main.tsx` sets `__stayhome_mounted` on its first frame.
+      This is inline and dependency-free on purpose: it has to survive the exact condition it
+      reports on.
+    -->
+    <style>
+      html, body { margin: 0; background: #07070a; color: #fff; }
+      #boot-fallback {
+        display: none;
+        position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 99999;
+        flex-direction: column; align-items: center; justify-content: center;
+        grid-gap: 18px;
+        gap: 18px; padding: 32px; text-align: center;
+        background: #07070a;
+        font-family: system-ui,Segoe UI,Ubuntu,Cantarell,Noto Sans, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      #boot-fallback h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+      #boot-fallback p { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.61176); }
+      #boot-fallback button {
+        margin-top: 6px; padding: 13px 30px; border: 0; border-radius: 12px;
+        background: #fff; color: #000; font-size: 16px; font-weight: 700; cursor: pointer;
+      }
+      #boot-fallback button:focus { outline: 3px solid #46e87f; outline-offset: 3px; }
+      #boot-fallback code { font-size: 12px; color: rgba(255,255,255,0.33333); word-break: break-all; }
+      /* The TV class is set here, inline, rather than only in main.tsx.
+         main.tsx sets it too, but that happens after the whole bundle has parsed — on a cold 2019
+         box that is several seconds during which the TV would lay out with the *phone* rules (a
+         4.75 rem rail, phone font sizes) and then visibly jump. Setting it up front means the
+         first paint is already the ten-foot layout. `html.tv` is what every TV rule in
+         styles.css is scoped to, so this also guarantees the TV block is live even before React
+         mounts — which is what makes the boot fallback below readable at three metres. */
+      html.tv, html.tv body { font-size: 18px; }
+      html.tv #boot-fallback h1 { font-size: 30px; }
+      html.tv #boot-fallback p { font-size: 19px; max-width: 900px; }
+      html.tv #boot-fallback button { font-size: 21px; padding: 17px 44px; }
+    </style>
+    <script>
+      /* TV detection, before anything else paints.
+         Deliberately the same predicate as isTV() in lib/platform.ts, but inline and duplicated:
+         this has to run before the module graph loads. A `?tv` query is honoured as well, which is
+         how the layout is tested without a TV. */
+      (function () {
+        try {
+          var ua = navigator.userAgent || '';
+          var tv = /Android TV|AFT|BRAVIA|SMART-TV|SmartTV|Tizen|Web0S|webOS|GoogleTV|HbbTV|NetCast|Viera|MiTV|leanback/i.test(ua);
+          if (!tv && location.search.indexOf('tv') >= 0) tv = true;
+          // an Android box with no touchscreen at all is a TV driven by a remote
+          if (!tv && /Android/i.test(ua) && navigator.maxTouchPoints === 0) {
+            try {
+              if (!window.matchMedia || !matchMedia('(any-pointer: fine)').matches) tv = true;
+            } catch (e) {
+              tv = true;
+            }
+          }
+          if (tv) document.documentElement.className += ' tv';
+        } catch (e) {
+          /* a TV that throws here still gets the black background from the rule above */
+        }
+      })();
+    </script>
+    <script type="module" src="./assets/index-CHjtsIGC.js"></script>
+    <link rel="modulepreload" href="./assets/firebase-CDB0nEFs.js">
+    <link rel="stylesheet" href="./assets/index-CiJlUGVw.css">
+    <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
+    <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
+  </head>
+  <body class="bg-ink-950 text-white antialiased">
+    <div id="root"></div>
+
+    <!--
+      ── Which bundle may this engine run? ──
+
+      Decided here, inline, before Vite's own scripts are parsed — because Vite's modern-browser
+      probe cannot make this call safely on the machines that matter.
+
+      The gap it closes, measured on the owner's television (Walton AF39_1GB, Android 7.0, 1 GB RAM,
+      WebView ≈ Chrome 51):
+
+        • Vite emits a modern bundle behind `<script type="module">`.
+        • It emits a SystemJS bundle behind `<script nomodule>`.
+        • `nomodule` is only honoured by a browser that reports **no** module support. A 2018 WebView
+          reports that it supports modules but cannot parse `(async function*(){})`, which Vite's
+          inline probe uses. The modern script therefore throws a SyntaxError and never sets
+          `__vite_is_modern_browser` — while `nomodule` refuses to run, because the browser *does*
+          claim module support. Both bundles are skipped and nothing ever executes.
+
+      That is precisely the symptom: the styled fallback card over a black screen with the generic
+      "startup timed out", no specific error, because no script ran at all.
+
+      So the decision is made here instead. `import()` in a Function body is a runtime feature test
+      that never throws, and it is the one capability that actually separates the two bundles. If it
+      is missing, the attribute is rewritten so Vite's legacy loader is allowed to run. `legacy()`
+      looks up its entry by **id**, not by the `nomodule` attribute, so flipping it is enough.
+
+      No-ops on every modern device: they have `import()`, nothing is touched, and Vite's own probe
+      picks the modern bundle exactly as before. Runs on the web deploy too, harmlessly.
+    -->
+    <script>
+      (function () {
+        var hasImport = false;
+        try {
+          hasImport = typeof new Function('return import("./noop.js")') === 'object';
+        } catch (e) {
+          hasImport = false;
+        }
+        if (hasImport) return;
+        // Engine cannot run the modern bundle: make the SystemJS fallback eligible.
+        var legacy = document.querySelectorAll('script[nomodule]');
+        for (var i = 0; i < legacy.length; i++) legacy[i].removeAttribute('nomodule');
+        window.__stayhome_legacyOnly = true;
+      })();
+
+      /**
+       * What went wrong, in words, for the fallback card.
+       *
+       * Only ever called when nothing mounted. Deliberately answers with facts the page can check
+       * itself rather than a guess, because a TV cannot give us a console.
+       */
+      window.__stayhome_diag = function () {
+        var bits = [];
+        bits.push(window.__stayhome_legacyOnly ? 'legacy bundle did not run' : 'modern bundle did not run');
+        try {
+          bits.push('modules:' + ('noModule' in HTMLScriptElement.prototype ? 'yes' : 'no'));
+        } catch (e) {}
+        try {
+          bits.push('import():' + (window.__stayhome_legacyOnly ? 'no' : 'yes'));
+        } catch (e) {}
+        try {
+          var c = navigator.userAgent.match(/Chrome\/(\d+)/);
+          if (c) bits.push('WebView Chrome ' + c[1]);
+        } catch (e) {}
+        return bits.join(' · ');
+      };
+    </script>
+
+    <div id="boot-fallback" role="alert">
+      <h1>STAY HOME</h1>
+      <p id="boot-msg">অ্যাপ চালু হচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>
+      <button type="button" onclick="location.reload()">আবার চেষ্টা করুন / Retry</button>
+      <code id="boot-detail"></code>
+    </div>
+
+    <script>
+      (function () {
+        var shown = false;
+        /**
+         * What an error is allowed to do: **report**, not decide.
+         *
+         * This used to call `fail(...)` straight from the `error` listener, and that is what broke
+         * the Android TV build. Vite emits a capability probe into every modern page —
+         * `(async function*(){})` — so that a browser too old for the modern bundle falls through to
+         * the SystemJS one. A TV WebView that supports `type="module"` but not async generators
+         * parses that probe far enough to throw `SyntaxError: Unexpected token *`. The fallback
+         * script right after it then did its job and the legacy bundle booted normally — but this
+         * watchdog had already latched onto the probe's error and painted the retry screen over it,
+         * permanently. The app was running the whole time, behind an error box, and the message on
+         * screen was about Vite's feature detection rather than anything the viewer could act on.
+         *
+         * So an error now only records its message. The deadline below is the single thing that
+         * decides nothing is coming, and `main.tsx` cancelling it by setting `__stayhome_mounted`
+         * still wins over everything.
+         */
+        var reason = '';
+        function note(detail) {
+          if (!reason && detail) reason = String(detail);
+        }
+        function fail(detail) {
+          if (shown) return;
+          shown = true;
+          var box = document.getElementById('boot-fallback');
+          if (!box) return;
+          box.style.display = 'flex';
+          var text = detail || reason;
+          if (text) {
+            var d = document.getElementById('boot-detail');
+            if (d) d.textContent = String(text).slice(0, 180);
+          }
+        }
+        // Exposed for main.tsx to call on a caught boot failure, so the real cause is visible on a TV
+        // instead of an unexplained white screen.
+        window.__stayhome_bootfail = fail;
+
+        window.addEventListener('error', function (e) {
+          if (window.__stayhome_mounted) return;
+          note(e && e.message ? e.message : 'script error');
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          if (window.__stayhome_mounted) return;
+          note((e && e.reason && (e.reason.message || e.reason)) || 'unhandled rejection');
+        });
+
+        /**
+         * Report a crash the moment it happens — but only for the build that opts in.
+         *
+         * The paragraph above explains why a *shipped* build must not paint the retry card from an
+         * `error` listener: Vite's own feature probe throws on this television, the legacy bundle
+         * then runs fine, and a latched card would cover a working app. The owner's own build does
+         * not have that hazard any more — there is no module script and no probe left in the
+         * document to throw — so here an early, specific error is pure gain: it shows up in two
+         * seconds instead of after the 45 s deadline, and it names the actual exception rather than
+         * reporting a timeout that says nothing.
+         *
+         * Opt-in via the injected boot profile, exactly like `deadlineMs` and `selfHeal`, so no
+         * published build changes behaviour.
+         */
+        var BOOT_PROFILE = (typeof window !== 'undefined' && window.__stayhome_boot) || {};
+        if (BOOT_PROFILE.reportErrors === true) {
+          var reportNow = function () {
+            if (window.__stayhome_mounted || !reason) return;
+            fail('crashed: ' + reason);
+          };
+          window.addEventListener('error', function () {
+            setTimeout(reportNow, 0);
+          });
+          window.addEventListener('unhandledrejection', function () {
+            setTimeout(reportNow, 0);
+          });
+        }
+
+        // Cold TV boxes are slow; 12 s is generous but still short enough that a viewer does not sit
+        // on a black screen wondering whether the remote works. This is the only path that *shows*
+        // the box on its own — see the comment on `note` above.
+        //
+        // ## The personal TV profile (opt-in, build-time)
+        //
+        // `window.__stayhome_boot` is injected by `vite.config.ts` for **one** build only — the
+        // owner's own TV APK — and is undefined everywhere else, so every shipped build keeps the
+        // 12 s deadline and the report-only behaviour described above.
+        //
+        // The problem it solves was measured on a 32-bit Android TV box: the box takes longer than
+        // 12 s to parse the modern bundle, probe async generators, fall back to the SystemJS one and
+        // then boot React. The watchdog fired, painted the retry screen, and — because `fail()` has
+        // always been write-once — **stayed on screen after the app had mounted behind it**. A black
+        // screen with "startup timed out" over a running app.
+        //
+        // Two changes, both inert without the injected object:
+        //   • `deadlineMs` — a far longer budget, suited to a cold, slow device.
+        //   • `selfHeal` — if the app does eventually mount, hide the overlay instead of leaving it
+        //     latched over a working screen. This is strictly better than latching in every case, but
+        //     it is opt-in because the *shipped* builds deliberately want the explicit retry button
+        //     rather than silently clearing a real failure.
+        var BOOT = (typeof window !== 'undefined' && window.__stayhome_boot) || {};
+        var DEADLINE = typeof BOOT.deadlineMs === 'number' ? BOOT.deadlineMs : 12000;
+        var HEAL = BOOT.selfHeal === true;
+
+        setTimeout(function () {
+          if (!window.__stayhome_mounted) {
+            // Say *why* when we can. A TV screenshot with a generic message cost three rounds of
+            // guesswork; an engine that reports which bundle it could not run is worth the line.
+            var why = 'startup timed out';
+            try {
+              if (window.__stayhome_diag) why = window.__stayhome_diag();
+            } catch (e) {
+              /* keep the generic message */
+            }
+            // If the app's own script threw, that is the real story — it beats any guess about
+            // which bundle ran.
+            if (reason) why = 'crashed: ' + reason;
+            fail(why);
+          }
+        }, DEADLINE);
+
+        if (HEAL) {
+          // Once the app is up, the overlay has no business being on screen. Poll rather than
+          // observe a property: `__stayhome_mounted` is set by main.tsx on the first frame and there
+          // is no event to listen for in an inline, dependency-free script.
+          var heal = setInterval(function () {
+            if (!window.__stayhome_mounted) return;
+            clearInterval(heal);
+            shown = false;
+            var box = document.getElementById('boot-fallback');
+            if (box) box.style.display = 'none';
+          }, 400);
+        }
+      })();
+    </script>
+
+    <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+    <script nomodule id="vite-legacy-polyfill" src="./assets/polyfills-legacy-iXIyMF13.js"></script>
+    <script nomodule id="vite-legacy-entry" data-src="./assets/index-legacy-BShNjZG6.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+  </body>
+</html>
