@@ -21,8 +21,13 @@
 নিশ্চিত না হলে **64-bit** ফাইলটা নামান। ফোনে TV-র APK কাজ করবে না, আর TV-তে ফোনের
 APK চালালে রিমোট ঠিকভাবে কাজ করবে না — লেআউট দুটোতে আলাদা করে বানানো।
 
-সবচেয়ে সহজ: [`bdix-stay-home.web.app/apk`](https://bdix-stay-home.web.app/apk) — এই পেজটা
-আপনার ডিভাইস দেখে নিজেই ঠিক ফাইলটা দেয়।
+সবচেয়ে সহজ: [`commercialbible.github.io/STAY-HOME-RELEASES`](https://commercialbible.github.io/STAY-HOME-RELEASES/apk/)
+— এই পেজটা আপনার ডিভাইস দেখে নিজেই ঠিক ফাইলটা দেয়, আর ফাইলগুলো এখান থেকেই (GitHub Releases)
+নামে। কোনো মাসিক ব্যান্ডউইথ লিমিট নেই, তাই সবসময় কাজ করবে।
+
+> **English:** Easiest: <https://commercialbible.github.io/STAY-HOME-RELEASES/apk/> — picks the right
+> file for your device, and every file downloads from this repo's Releases. No monthly bandwidth
+> quota, so it always works.
 
 ### যাচাই করা (ঐচ্ছিক)
 
